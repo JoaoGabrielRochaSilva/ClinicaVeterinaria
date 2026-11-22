@@ -14,9 +14,9 @@ public record AgendamentoCreateRequest(
     @NotNull (message = "Veterinário é obrigatório")
     Long idVeterinario,
     String nomeVeterinario,
-    @NotNull (message = "Data é obrigatória")
+    @NotNull (message = "Informe uma data válida")
     LocalDate data,
-    @NotNull (message = "Hora é obrigatória")
+    @NotNull (message = "Informe uma hora válida")
     LocalTime hora,
     @NotBlank (message = "Motivo é obrigatório")
     @Size (max = 255, message = "Motivo deve ter no máximo 255 caracteres")

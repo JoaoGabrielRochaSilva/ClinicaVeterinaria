@@ -12,7 +12,7 @@ public record AnimalCreateRequest(
     String nome,
     @NotBlank (message = "Espécie é obrigatória")
     String especie,
-    @NotNull (message = "Data de nascimento é obrigatória")
+    @NotNull (message = "Informe uma data de nascimento válida")
     @PastOrPresent (message = "Data de nascimento deve estar no passado ou presente")
     LocalDate dataNascimento,
     @NotBlank (message = "Sexo do animal é obrigatório")

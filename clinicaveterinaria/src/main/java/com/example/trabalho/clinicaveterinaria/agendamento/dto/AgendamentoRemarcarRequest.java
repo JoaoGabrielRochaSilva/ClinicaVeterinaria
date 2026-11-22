@@ -6,9 +6,9 @@ import java.time.LocalTime;
 import jakarta.validation.constraints.NotNull;
 
 public record AgendamentoRemarcarRequest(
-    @NotNull (message = "Data é obrigatória")
+    @NotNull (message = "Informe uma data válida")
     LocalDate data,
-    @NotNull (message = "Hora é obrigatória")
+    @NotNull (message = "Informe uma hora válida")
     LocalTime hora
 ) {
 }
