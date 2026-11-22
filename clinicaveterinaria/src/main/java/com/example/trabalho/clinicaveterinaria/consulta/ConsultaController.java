@@ -27,6 +27,7 @@ import com.example.trabalho.clinicaveterinaria.consulta.dto.ConsultaUpdateReques
 import com.example.trabalho.clinicaveterinaria.core.web.notification.NotificacaoSweetAlert2;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.TipoNotificacaoSweetAlert2;
 import com.example.trabalho.clinicaveterinaria.core.web.pagination.PageWrapper;
+import com.example.trabalho.clinicaveterinaria.core.web.pagination.OrdenacaoUtil;
 
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxRequest;
 import jakarta.servlet.http.HttpServletRequest;
@@ -51,8 +52,9 @@ public class ConsultaController {
             Pageable pageable,
             HttpServletRequest request,
             HtmxRequest htmxRequest) {
-
-        Page<ConsultaResponse> pagina = consultaService.pesquisar(form, pageable);
+        
+        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("dataHora"), "dataHora", "id");
+        Page<ConsultaResponse> pagina = consultaService.pesquisar(form, pageableSeguro);
 
         log.info("Consultas encontradas: {}", pagina.getNumberOfElements());
 
@@ -80,7 +82,8 @@ public class ConsultaController {
             null, null,
             StatusAgendamento.PENDENTE);
 
-        Page<AgendamentoResponse> pagina = agendamentoService.pesquisar(filtro, pageable);
+        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("dataHora"), "dataHora", "id");
+        Page<AgendamentoResponse> pagina = agendamentoService.pesquisar(filtro, pageableSeguro);
 
         model.addAttribute("pagina", new PageWrapper<>(pagina, request));
         model.addAttribute("agendamentoSearchRequest", form);

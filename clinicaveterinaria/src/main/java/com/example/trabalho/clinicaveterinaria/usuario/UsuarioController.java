@@ -24,6 +24,7 @@ import com.example.trabalho.clinicaveterinaria.common.enums.Permissao;
 import com.example.trabalho.clinicaveterinaria.common.exception.RegraDeNegocioException;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.NotificacaoSweetAlert2;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.TipoNotificacaoSweetAlert2;
+import com.example.trabalho.clinicaveterinaria.core.web.pagination.OrdenacaoUtil;
 import com.example.trabalho.clinicaveterinaria.core.web.pagination.PageWrapper;
 import com.example.trabalho.clinicaveterinaria.usuario.dto.UsuarioCreateRequest;
 import com.example.trabalho.clinicaveterinaria.usuario.dto.UsuarioResponse;
@@ -51,7 +52,8 @@ public class UsuarioController {
                         HttpServletRequest request,
                         HtmxRequest htmxRequest) {
 
-                Page<UsuarioResponse> pagina = usuarioService.pesquisar(form, pageable);
+                Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("id"), "id", "nome");
+                Page<UsuarioResponse> pagina = usuarioService.pesquisar(form, pageableSeguro);
 
                 log.info("Usuários encontrados: {}", pagina.getNumberOfElements());
 

@@ -15,6 +15,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.NotificacaoSweetAlert2;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.TipoNotificacaoSweetAlert2;
 import com.example.trabalho.clinicaveterinaria.core.web.pagination.PageWrapper;
+import com.example.trabalho.clinicaveterinaria.core.web.pagination.OrdenacaoUtil;
 import com.example.trabalho.clinicaveterinaria.prontuario.dto.ProntuarioResponse;
 import com.example.trabalho.clinicaveterinaria.prontuario.dto.ProntuarioSearchRequest;
 import com.example.trabalho.clinicaveterinaria.prontuario.dto.ProntuarioUpdateRequest;
@@ -40,8 +41,9 @@ public class ProntuarioController {
             Pageable pageable,
             HttpServletRequest request,
             HtmxRequest htmxRequest) {
-
-        Page<ProntuarioResponse> pagina = prontuarioService.pesquisar(form, pageable);
+        
+        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("id"), "id");
+        Page<ProntuarioResponse> pagina = prontuarioService.pesquisar(form, pageableSeguro);
 
         log.info("Prontuários encontrados: {}", pagina.getNumberOfElements());
 
