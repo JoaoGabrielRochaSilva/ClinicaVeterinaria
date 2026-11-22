@@ -53,7 +53,7 @@ public class ConsultaController {
             HttpServletRequest request,
             HtmxRequest htmxRequest) {
         
-        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("dataHora"), "dataHora", "id");
+        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by(Sort.Direction.DESC, "dataHora"), "dataHora", "id");
         Page<ConsultaResponse> pagina = consultaService.pesquisar(form, pageableSeguro);
 
         log.info("Consultas encontradas: {}", pagina.getNumberOfElements());

@@ -55,7 +55,7 @@ public class AgendamentoController {
             HttpServletRequest request,
             HtmxRequest htmxRequest) {
         
-        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("dataHora"), "dataHora", "id");
+        Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by(Sort.Direction.DESC, "dataHora"), "dataHora", "id");
         Page<AgendamentoResponse> pagina = agendamentoService.pesquisar(form, pageableSeguro);
 
         log.info("Agendamentos encontrados: {}", pagina.getNumberOfElements());
