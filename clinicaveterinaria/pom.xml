@@ -20,6 +20,7 @@
 	<properties>
 		<!-- Versao do Java -->
 		<java.version>26</java.version>
+		<start-class>com.example.trabalho.clinicaveterinaria.ClinicaveterinariaApplication</start-class>
 
 		<!-- Versao do Disruptor -->
 		<disruptor.version>4.0.0</disruptor.version>
@@ -30,6 +31,19 @@
 	</properties>
 
 	<dependencies>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.thymeleaf.extras</groupId>
+    <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.bouncycastle</groupId>
+    <artifactId>bcprov-jdk18on</artifactId>
+    <version>1.87</version>
+</dependency>
 		<!-- Adiciona as dependências normais de uma aplicação Spring Boot 
 		     exluindo o logging padrão com Logback -->
 		<dependency>

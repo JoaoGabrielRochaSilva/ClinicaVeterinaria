@@ -19,6 +19,7 @@ public record UsuarioCreateRequest(
     @NotBlank (message = "Email é obrigatório")
     String email,
     @NotBlank (message = "Senha é obrigatória")
+    @com.example.trabalho.clinicaveterinaria.core.validation.ValidPassword
     String senha,
     @NotNull (message = "Permissão é obrigatória")
     Permissao permissao) {

@@ -1,5 +1,7 @@
 package com.example.trabalho.clinicaveterinaria.usuario;
 
+import com.example.trabalho.clinicaveterinaria.core.web.error.ErrosValidacaoLog;
+
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -10,8 +12,6 @@ import org.springframework.data.web.SortDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -85,7 +85,7 @@ public class UsuarioController {
                         @RequestParam Permissao permissao,
                         Model model) {
 
-                log.debug("Termo recebido na busca de usuários ({}): [{}]", permissao, termoBusca);
+                log.debug("Busca de usuários ({})", permissao);
 
                 List<UsuarioResponse> usuarios = usuarioService.buscarPeloNome(termoBusca, permissao);
 
@@ -104,16 +104,7 @@ public class UsuarioController {
                         HtmxRequest htmxRequest) {
 
                 if (resultado.hasErrors()) {
-                        log.info("O usuário recebido para cadastrar não é válido.");
-                        log.info("Erros encontrados:");
-
-                        for (FieldError erro : resultado.getFieldErrors()) {
-                                log.info("{}", erro);
-                        }
-
-                        for (ObjectError erro : resultado.getGlobalErrors()) {
-                                log.info("{}", erro);
-                        }
+                        log.info("O usuário recebido para cadastrar não é válido. Erros: {}", ErrosValidacaoLog.resumir(resultado));
 
                         return htmxRequest.isHtmxRequest()
                                         ? "usuarios/create :: formulario"
@@ -154,7 +145,7 @@ public class UsuarioController {
                         HtmxRequest htmxRequest) {
 
                 if (resultado.hasErrors()) {
-                        log.info("O usuário recebido para atualização não é válido: {}", resultado.getAllErrors());
+                        log.info("O usuário recebido para atualização não é válido: {}", ErrosValidacaoLog.resumir(resultado));
                 } else {
                         try {
                                 usuarioService.atualizar(id, request);
