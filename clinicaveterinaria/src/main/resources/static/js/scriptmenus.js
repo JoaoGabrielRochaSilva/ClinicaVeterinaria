@@ -1,5 +1,5 @@
 const btn = document.getElementById('menu-btn');
-const menu = document.getElementById('menu');
+const menu = document.getElementById('menu-mobile');
 
 const btn_usuario = document.getElementById('menu-usuario-btn');
 const menu_usuario = document.getElementById('menu-usuario');
@@ -28,3 +28,8 @@ function navToggleUsuario() {
     btn.classList.remove('hidden');
   }
 }
+
+// Fecha o painel do usuário ao clicar em Login ou Logout
+menu_usuario.addEventListener('click', (e) => {
+  if (e.target.closest('a, button')) navToggleUsuario();
+});

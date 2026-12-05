@@ -90,21 +90,11 @@ class AppVacinacao {
                 this.atualizarComponentes(elt);
             });
 
-            htmx.on("htmx:after:swap", (evt) => {
-                console.log("[DEBUG] htmx:after:swap disparado.");
-                // Lógica de Captura do CSRF (vinda da resposta)
-                if (evt.detail.xhr) {
-                    let header = "X-CSRF-TOKEN";
-                    let token = evt.detail.xhr.getResponseHeader(header);
-                    if (token == null) {
-                        header = "X-XSRF-TOKEN";
-                        token = evt.detail.xhr.getResponseHeader(header);
-                    }
-                    if (token) {
-                        this.csrfData.header = header;
-                        this.csrfData.token = token;
-                    }
-                }
+            htmx.on("htmx:after:request", (evt) => {
+                const headers = evt.detail?.ctx?.response?.headers;
+                if (!headers || !this.csrfData.header) return;
+                const token = headers.get(this.csrfData.header);
+                if (token) this.csrfData.token = token;
             });
         }
 
@@ -138,6 +128,7 @@ class AppVacinacao {
             // 1. Se for HTMX com FormData (como o seu htmx.min.js atual)
             if (request && request.body instanceof FormData) {
                 for (const [key, val] of Array.from(request.body.entries())) {
+                    if (/senha|password/i.test(key)) continue;
                     const valLimpo = this._sanitizarValor(val);
                     if (valLimpo !== val) {
                         request.body.set(key, valLimpo);
@@ -594,6 +585,7 @@ class AppVacinacao {
     static _normalizarParametrosParaEnvio(params) {
         if (!params) return;
         for (const key in params) {
+            if (/senha|password/i.test(key)) continue;
             const valor = params[key];
             if (Array.isArray(valor)) {
                 params[key] = valor.map(v => this._sanitizarValor(v));
