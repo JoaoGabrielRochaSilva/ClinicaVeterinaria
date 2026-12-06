@@ -1,5 +1,7 @@
 package com.example.trabalho.clinicaveterinaria.usuario;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import java.util.List;
 
 import org.springframework.data.domain.Example;
@@ -27,6 +29,8 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class UsuarioService {
 
+    private final PasswordEncoder passwordEncoder;
+
     private final UsuarioRepository usuarioRepository;
     private final AgendamentoRepository agendamentoRepository;
     private final AnimalRepository animalRepository;
@@ -42,7 +46,7 @@ public class UsuarioService {
 
         usuario.setNome(request.nome());
         usuario.setEmail(request.email());
-        usuario.setSenha(request.senha());
+        usuario.setSenha(passwordEncoder.encode(request.senha()));
         usuario.setPermissao(request.permissao());
 
         return usuario;

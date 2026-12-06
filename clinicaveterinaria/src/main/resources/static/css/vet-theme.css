@@ -81,7 +81,9 @@ header a > div > .font-semibold {
 }
 header img { border-radius: 0.6rem; }
 header a.rounded-lg,
-#menu-usuario a.rounded-lg {
+header button.rounded-lg,
+#menu-usuario a.rounded-lg,
+#menu-usuario button.rounded-lg {
   border-radius: 999px;
   font-weight: 600;
   transition: background-color 0.15s, color 0.15s;
@@ -93,27 +95,27 @@ header a.rounded-lg,
 
 /* menu lateral (desktop) */
 div.md\:w-72 { box-shadow: inset -1px 0 0 rgba(168, 230, 208, 0.12); }
-#menu button.w-48,
+.menu-itens button.w-48,
 div.md\:w-72 button.w-48 {
   border-radius: 0.6rem;
   padding-inline: 0.6rem;
   margin-inline-start: -0.6rem;
   transition: background-color 0.15s, color 0.15s;
 }
-#menu button.w-48:hover { background: rgba(168, 230, 208, 0.1); }
-#menu .ps-10 {
+.menu-itens button.w-48:hover { background: rgba(168, 230, 208, 0.1); }
+.menu-itens .ps-10 {
   margin-inline-start: 0.55rem;
   padding-inline-start: 1.5rem;
   border-inline-start: 1px solid rgba(168, 230, 208, 0.22);
 }
-#menu a.text-gray-400:hover,
-#menu .hover\:text-white:hover { color: var(--vet-mint-300); }
+.menu-itens a.text-gray-400:hover,
+.menu-itens .hover\:text-white:hover { color: var(--vet-mint-300); }
 
 /* foco de teclado visível (o template original o removia) */
-#menu button:focus-visible,
+.menu-itens button:focus-visible,
 header a:focus-visible,
 header button:focus-visible,
-#menu a:focus-visible {
+.menu-itens a:focus-visible {
   outline: 2px solid var(--vet-mint-300);
   outline-offset: 2px;
   border-radius: 0.5rem;

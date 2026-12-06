@@ -11,6 +11,8 @@ import com.example.trabalho.clinicaveterinaria.common.enums.Permissao;
 import com.example.trabalho.clinicaveterinaria.common.enums.Status;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
+    Optional<Usuario> findByEmailAndStatus(String email, Status status);
+
     public Page<Usuario> findAllByStatus(Status status, Pageable pageable);
     public Optional<Usuario> findByIdAndStatus(Long id, Status status);
     

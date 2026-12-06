@@ -19,25 +19,20 @@
       </div>
     </a>
 
-    <!-- Usuário e login/logout -->
-    <div class="hidden items-center md:flex" th:fragment="usuariologinlogout" id="usuariologinlogout"
-      hx-get="/layout/header-atualizado" hx-trigger="atualizarAuth from:body" hx-target="this">
-
-      <!-- botao login -->
+    <!-- Usuário e login/logout (desktop) -->
+    <div class="hidden items-center md:flex" th:fragment="usuariologinlogout" id="usuariologinlogout">
       <div sec:authorize="!isAuthenticated()">
         <a th:hx-get="@{/login}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
           class="ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
           Login </a>
       </div>
-      <!-- nome do usuario -->
       <div sec:authorize="isAuthenticated()">
-        <div class="text-sm text-gray-300 md:text-xl"><span sec:authentication="principal.username"></span></div>
+        <div class="text-sm text-gray-300 md:text-xl"><span sec:authentication="principal.nome"></span></div>
       </div>
-      <!-- botao logout -->
       <div sec:authorize="isAuthenticated()">
-        <a th:hx-post="@{/logout}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
-          class="ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
-          Logout </a>
+        <button type="button" th:hx-post="@{/logout}"
+          class="ml-5 cursor-pointer rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
+          Logout </button>
       </div>
     </div>
 
@@ -54,7 +49,7 @@
   </header>
 
   <!-- Mobile Menu -->
-  <div id="menu"
+  <div id="menu-mobile"
     class="absolute bottom-0 left-0 top-0 hidden min-h-screen w-full flex-col space-y-3 self-end bg-gray-800 py-1 pl-12 pt-40 text-lg text-gray-400">
     <th:block th:replace="~{layout/fragments/menu :: menu}"></th:block>
   </div>
@@ -62,12 +57,12 @@
   <!-- Mobile Menu Usuario -->
   <div id="menu-usuario"
     class="absolute bottom-0 left-0 top-0 hidden min-h-screen w-full flex-col items-end space-y-3 self-end bg-gray-800 py-1 pr-12 pt-20 text-lg text-gray-400">
-    <div class="text-gray-300">Grosbilda</div>
-    <a href="#"
+    <div sec:authorize="isAuthenticated()" class="text-gray-300"><span sec:authentication="principal.nome"></span></div>
+    <a sec:authorize="!isAuthenticated()" th:hx-get="@{/login}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
       class="ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
       Login </a>
-    <a href="#"
-      class="ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
-      Logout </a>
+    <button sec:authorize="isAuthenticated()" type="button" th:hx-post="@{/logout}"
+      class="ml-5 cursor-pointer rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
+      Logout </button>
   </div>
 </div>

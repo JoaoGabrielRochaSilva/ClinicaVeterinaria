@@ -1,5 +1,7 @@
 package com.example.trabalho.clinicaveterinaria.consulta;
 
+import com.example.trabalho.clinicaveterinaria.core.web.error.ErrosValidacaoLog;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -126,7 +128,7 @@ public class ConsultaController {
             HtmxRequest htmxRequest) {
 
         if (resultado.hasErrors()) {
-            log.info("A consulta recebida para registro não é válida: {}", resultado.getAllErrors());
+            log.info("A consulta recebida para registro não é válida: {}", ErrosValidacaoLog.resumir(resultado));
         } else {
             try {
                 consultaService.registrar(request);
@@ -181,7 +183,7 @@ public class ConsultaController {
             HtmxRequest htmxRequest) {
 
         if (resultado.hasErrors()) {
-            log.info("A consulta recebida para atualização não é válida: {}", resultado.getAllErrors());
+            log.info("A consulta recebida para atualização não é válida: {}", ErrosValidacaoLog.resumir(resultado));
 
             model.addAttribute("consulta", consultaService.buscarPorId(id));
 

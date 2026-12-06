@@ -1,5 +1,7 @@
 package com.example.trabalho.clinicaveterinaria.agendamento;
 
+import com.example.trabalho.clinicaveterinaria.core.web.error.ErrosValidacaoLog;
+
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -90,7 +92,7 @@ public class AgendamentoController {
             HtmxRequest htmxRequest) {
 
         if (resultado.hasErrors()) {
-            log.info("O agendamento recebido para cadastro não é válido: {}", resultado.getAllErrors());
+            log.info("O agendamento recebido para cadastro não é válido: {}", ErrosValidacaoLog.resumir(resultado));
         } else {
             try {
                 agendamentoService.criar(request);
@@ -146,7 +148,7 @@ public class AgendamentoController {
             HtmxRequest htmxRequest) {
 
         if (resultado.hasErrors()) {
-            log.info("A remarcação recebida não é válida: {}", resultado.getAllErrors());
+            log.info("A remarcação recebida não é válida: {}", ErrosValidacaoLog.resumir(resultado));
         } else {
             try {
                 agendamentoService.remarcar(id, request);

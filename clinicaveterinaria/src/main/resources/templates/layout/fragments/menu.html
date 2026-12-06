@@ -1,38 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns:th="http://www.thymeleaf.org">
 
 
-<div data-th-fragment="menu" class="space-y-4" th:fragment="menu" id="menu"
-      hx-get="/layout/menu-atualizado" hx-trigger="atualizarAuth from:body" hx-target="this">
+<div th:fragment="menu" class="menu-itens space-y-4" sec:authorize="isAuthenticated()">
 
-  <!-- 1o Item Menu -->
-  <div x-data="{ open: false }">
+  <!-- 1o Item Menu: só ADM -->
+  <div x-data="{ open: false }" sec:authorize="hasRole('ADM')">
     <button th:replace="~{components/menu-item-button :: menu-item-button('Usuário', ~{::#usuario-icon})}"></button>
 
-    <!-- Opcoes do 1o Item Menu -->
     <div x-show="open" class="space-y-4 ps-10">
-      <!-- 1a Opcao -->
       <div
         th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', '/usuarios/nova', ~{::#cadastrar-icon})}">
       </div>
-      <!-- 2a Opcao -->
       <div
         th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', '/usuarios', ~{::#pesquisar-icon})}">
       </div>
     </div>
   </div>
 
-  <!-- 2o Item Menu -->
+  <!-- 2o Item Menu: Cadastrar só CLIENTE -->
   <div x-data="{ open: false }">
     <button th:replace="~{components/menu-item-button :: menu-item-button('Animal', ~{::#animal-icon})}"></button>
 
-    <!-- Opcoes do 2o Item Menu -->
     <div x-show="open" class="space-y-4 ps-10">
-      <!-- 1a Opcao -->
-      <div
-        th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', '/animais/nova', ~{::#cadastrar-icon})}">
-      </div>
-      <!-- 2a Opcao -->
+      <th:block sec:authorize="hasRole('CLIENTE')">
+        <div
+          th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', '/animais/nova', ~{::#cadastrar-icon})}">
+        </div>
+      </th:block>
       <div
         th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', '/animais', ~{::#pesquisar-icon})}">
       </div>
@@ -43,8 +38,6 @@
   <div x-data="{ open: false }">
     <button th:replace="~{components/menu-item-button :: menu-item-button('Prontuário', ~{::#prontuario-icon})}"></button>
 
-    <!-- Opcoes do 3o Item Menu -->
-        <!-- Opcoes do 3o Item Menu -->
     <div x-show="open" class="space-y-4 ps-10">
       <div
         th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', '/prontuarios', ~{::#pesquisar-icon})}">
@@ -52,34 +45,32 @@
     </div>
   </div>
 
-  <!-- 4o Item Menu -->
+  <!-- 4o Item Menu: Cadastrar só CLIENTE -->
   <div x-data="{ open: false }">
     <button th:replace="~{components/menu-item-button :: menu-item-button('Agendamento', ~{::#agendamento-icon})}"></button>
 
-    <!-- Opcoes do 4o Item Menu -->
     <div x-show="open" class="space-y-4 ps-10">
-      <!-- 1a Opcao -->
-      <div
-        th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', '/agendamentos/nova', ~{::#cadastrar-icon})}">
-      </div>
-      <!-- 2a Opcao -->
+      <th:block sec:authorize="hasRole('CLIENTE')">
+        <div
+          th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', '/agendamentos/nova', ~{::#cadastrar-icon})}">
+        </div>
+      </th:block>
       <div
         th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', '/agendamentos', ~{::#pesquisar-icon})}">
       </div>
     </div>
   </div>
 
-  <!-- 5o Item Menu -->
+  <!-- 5o Item Menu: Realizar só VETERINARIO -->
   <div x-data="{ open: false }">
     <button th:replace="~{components/menu-item-button :: menu-item-button('Consulta', ~{::#consulta-icon})}"></button>
 
-    <!-- Opcoes do 5o Item Menu -->
     <div x-show="open" class="space-y-4 ps-10">
-      <!-- 1a Opcao -->
-      <div
-        th:replace="~{components/menu-item-option :: menu-item-option('Realizar', '/consultas/realizar', ~{::#cadastrar-icon})}">
-      </div>
-      <!-- 2a Opcao -->
+      <th:block sec:authorize="hasRole('VETERINARIO')">
+        <div
+          th:replace="~{components/menu-item-option :: menu-item-option('Realizar', '/consultas/realizar', ~{::#cadastrar-icon})}">
+        </div>
+      </th:block>
       <div
         th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', '/consultas', ~{::#pesquisar-icon})}">
       </div>
