@@ -67,7 +67,8 @@
                     </td>
 
                     <td>
-                        <button th:hx-confirm="${'Você vai remover o usuário ' + usuario.nome + '!' + (usuario.permissao.name() == 'CLIENTE' ? ' Os animais dele e os agendamentos desses animais também serão removidos.' : (usuario.permissao.name() == 'VETERINARIO' ? ' Os agendamentos e consultas dele também serão removidos.' : ''))}"
+                        <button th:unless="${#authentication.principal.id == usuario.id}"
+                                th:hx-confirm="${'Você vai remover o usuário ' + usuario.nome + '!' + (usuario.permissao.name() == 'CLIENTE' ? ' Os animais dele e os agendamentos desses animais também serão removidos.' : (usuario.permissao.name() == 'VETERINARIO' ? ' Os agendamentos e consultas dele também serão removidos.' : ''))}"
                                 data-confirm-text="Remover usuário"
                                 data-cancel-text="Voltar"
                                 type="button"

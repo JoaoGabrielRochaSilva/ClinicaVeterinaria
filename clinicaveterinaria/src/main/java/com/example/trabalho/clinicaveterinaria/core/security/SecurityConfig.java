@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
@@ -35,6 +36,10 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
+        return criarEncoder();
+    }
+
+    public static PasswordEncoder criarEncoder() {
         Map<String, PasswordEncoder> encoders = Map.of(
             "argon2", Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8());
 
@@ -62,6 +67,28 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(a -> a
                 .requestMatchers(LOGIN, "/error", "/css/**", "/js/**", "/images/**", "/fonts/**").permitAll()
+
+                // Usuários: o combobox é dos três papéis (a S8 restringe o conteúdo); o resto é só do ADM
+                .requestMatchers(HttpMethod.GET, "/usuarios/pesquisar").hasAnyRole("CLIENTE", "VETERINARIO", "ADM")
+                .requestMatchers("/usuarios", "/usuarios/**").hasRole("ADM")
+
+                // Animais: qualquer papel consulta; só o CLIENTE cadastra, edita e remove
+                .requestMatchers(HttpMethod.GET, "/animais", "/animais/pesquisar").authenticated()
+                .requestMatchers("/animais", "/animais/**").hasRole("CLIENTE")
+
+                // Prontuários: qualquer papel consulta; só o VETERINARIO altera
+                .requestMatchers(HttpMethod.PUT, "/prontuarios/*").hasRole("VETERINARIO")
+                .requestMatchers(HttpMethod.GET, "/prontuarios", "/prontuarios/**").authenticated()
+
+                // Agendamentos: qualquer papel consulta; cancela CLIENTE e VETERINARIO; o resto é do CLIENTE
+                .requestMatchers(HttpMethod.GET, "/agendamentos").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/agendamentos/*/cancelar").hasAnyRole("CLIENTE", "VETERINARIO")
+                .requestMatchers("/agendamentos", "/agendamentos/**").hasRole("CLIENTE")
+
+                // Consultas: qualquer papel consulta; atender, editar e excluir só o VETERINARIO
+                .requestMatchers(HttpMethod.GET, "/consultas").authenticated()
+                .requestMatchers("/consultas", "/consultas/**").hasRole("VETERINARIO")
+
                 .anyRequest().authenticated())
             .formLogin(f -> f
                 .loginPage(LOGIN)

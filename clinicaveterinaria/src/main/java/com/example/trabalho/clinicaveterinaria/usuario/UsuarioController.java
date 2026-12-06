@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.trabalho.clinicaveterinaria.common.enums.Permissao;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import com.example.trabalho.clinicaveterinaria.core.security.UsuarioAutenticado;
 import com.example.trabalho.clinicaveterinaria.common.exception.RegraDeNegocioException;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.NotificacaoSweetAlert2;
 import com.example.trabalho.clinicaveterinaria.core.web.notification.TipoNotificacaoSweetAlert2;
@@ -169,10 +171,22 @@ public class UsuarioController {
         @DeleteMapping("/usuarios/{id}")
         public String remover(
                         @PathVariable Long id,
+                        @AuthenticationPrincipal UsuarioAutenticado usuarioLogado,
                         RedirectAttributes atributos,
                         HtmxRequest htmxRequest) {
 
-                usuarioService.remover(id);
+                try {
+                        usuarioService.remover(id, usuarioLogado.getId());
+                } catch (RegraDeNegocioException e) {
+                        log.info("Regra de negócio violada ao remover usuário: {}", e.getMessage());
+                        atributos.addFlashAttribute(
+                                        "notificacaoSA2",
+                                        new NotificacaoSweetAlert2(
+                                                        e.getMessage(),
+                                                        TipoNotificacaoSweetAlert2.ERROR,
+                                                        4000));
+                        return voltarParaLista(htmxRequest);
+                }
 
                 notificarSucesso(atributos, "Usuário removido com sucesso!");
 

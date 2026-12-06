@@ -157,7 +157,11 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void remover(Long id) {
+    public void remover(Long id, Long idUsuarioLogado) {
+        if (id.equals(idUsuarioLogado)) {
+            throw new RegraDeNegocioException("Você não pode remover o seu próprio usuário");
+        }
+
         Usuario usuario = buscarAtivo(id);
 
         usuario.setStatus(Status.INATIVO);

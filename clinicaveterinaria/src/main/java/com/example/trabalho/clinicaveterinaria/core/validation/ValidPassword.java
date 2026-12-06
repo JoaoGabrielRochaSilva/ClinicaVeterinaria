@@ -7,9 +7,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+import com.example.trabalho.clinicaveterinaria.core.validation.validator.ValidPasswordValidator;
+
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import com.example.trabalho.clinicaveterinaria.core.validation.validator.ValidPasswordValidator;
 
 /**
  * Anotação de validação customizada para aplicação de políticas de segurança em senhas (baseada na biblioteca Passay).
@@ -116,7 +117,7 @@ public @interface ValidPassword {
 	 * 
 	 * @return {@code true} se deve barrar senhas comuns; {@code false} caso contrário.
 	 */
-	boolean validateForbidden() default true;
+	boolean checkForbidden() default true;
 
 	/**
 	 * Quantidade mínima obrigatória de letras alfabéticas gerais (maiúsculas ou minúsculas).

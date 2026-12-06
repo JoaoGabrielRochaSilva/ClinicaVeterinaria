@@ -19,9 +19,10 @@ import org.passay.rule.IllegalSequenceRule;
 import org.passay.rule.LengthRule;
 import org.passay.rule.Rule;
 
+import com.example.trabalho.clinicaveterinaria.core.validation.ValidPassword;
+
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
-import com.example.trabalho.clinicaveterinaria.core.validation.ValidPassword;
 
 /**
  * Implementação do validador associado à anotação {@link ValidPassword}.
@@ -80,11 +81,12 @@ public class ValidPasswordValidator implements ConstraintValidator<ValidPassword
             rules.add(new IllegalSequenceRule(EnglishSequenceData.USQwerty, constraintAnnotation.keyboardSequences(), false));
         }
 
-        if (constraintAnnotation.validateForbidden()) {
+        if (constraintAnnotation.checkForbidden()) {
             List<String> forbiddenPasswords = new ArrayList<>(DEFAULT_FORBIDDEN);
             if (constraintAnnotation.additionalForbidden().length > 0) {
                 forbiddenPasswords.addAll(Arrays.asList(constraintAnnotation.additionalForbidden()));
             }
+            forbiddenPasswords.sort(String.CASE_INSENSITIVE_ORDER);
             String[] forbiddenArray = forbiddenPasswords.toArray(new String[0]);
             WordListDictionary dictionary = new WordListDictionary(new ArrayWordList(forbiddenArray, false));
             rules.add(new DictionaryRule(dictionary));
