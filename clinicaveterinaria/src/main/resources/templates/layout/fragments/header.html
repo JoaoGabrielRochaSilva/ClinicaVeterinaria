@@ -30,6 +30,19 @@
         <div class="text-sm text-gray-300 md:text-xl"><span sec:authentication="principal.nome"></span></div>
       </div>
       <div sec:authorize="isAuthenticated()">
+        <a th:href="@{/conta/senha}"
+          th:hx-get="@{/conta/senha}"
+          hx-target="#main"
+          hx-swap="outerHTML"
+          hx-push-url="true"
+          class="ml-5 rounded-lg border-2 border-gray-600
+                  bg-gray-600 px-8 py-2 text-white shadow-md
+                  hover:bg-white hover:text-gray-600">
+
+            Alterar senha
+        </a>
+      </div>
+      <div sec:authorize="isAuthenticated()">
         <button type="button" th:hx-post="@{/logout}"
           class="ml-5 cursor-pointer rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
           Logout </button>
@@ -61,6 +74,18 @@
     <a sec:authorize="!isAuthenticated()" th:hx-get="@{/login}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
       class="ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
       Login </a>
+    <a sec:authorize="isAuthenticated()"
+      th:href="@{/conta/senha}"
+      th:hx-get="@{/conta/senha}"
+      hx-target="#main"
+      hx-swap="outerHTML"
+      hx-push-url="true"
+      class="ml-5 rounded-lg border-2 border-gray-600
+              bg-gray-600 px-8 py-2 text-white shadow-md
+              hover:bg-white hover:text-gray-600">
+
+        Alterar senha
+    </a>
     <button sec:authorize="isAuthenticated()" type="button" th:hx-post="@{/logout}"
       class="ml-5 cursor-pointer rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
       Logout </button>

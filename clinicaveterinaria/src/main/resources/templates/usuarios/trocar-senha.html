@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.thymeleaf.org"
+      layout:decorate="~{layout/layoutpadrao}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>Alterar Senha</title>
+</head>
+
+<body>
+
+    <main layout:fragment="conteudo"
+          th:fragment="formulario"
+          id="main"
+          class="flex flex-col align-middle justify-center w-full m-10">
+
+        <h3 class="text-xl font-bold mb-4">
+            Alterar Senha
+        </h3>
+
+        <form th:hx-put="@{/conta/senha}"
+              th:object="${trocaSenhaRequest}"
+              hx-target="#main"
+              hx-swap="outerHTML"
+              class="flex flex-col gap-4 w-full md:w-2/3">
+
+            <div>
+                <div th:replace="~{components/forms :: inputSenha(
+                    textoLabel='Senha atual',
+                    nomeAtributo='senhaAtual',
+                    valorAtributo='',
+                    isValidado=false)}">
+                </div>
+
+                <p th:each="erro : ${#fields.errors('senhaAtual')}"
+                   th:text="${erro}"
+                   class="text-sm text-red-600 mt-2">
+                </p>
+            </div>
+
+            <div>
+                <div th:replace="~{components/forms :: inputSenha(
+                    textoLabel='Nova senha',
+                    nomeAtributo='novaSenha',
+                    valorAtributo='',
+                    isValidado=false)}">
+                </div>
+
+                <p th:each="erro : ${#fields.errors('novaSenha')}"
+                   th:text="${erro}"
+                   class="text-sm text-red-600 mt-2">
+                </p>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    A senha deve possuir entre 8 e 32 caracteres
+                    e não pode ser uma senha comum.
+                </p>
+            </div>
+
+            <div>
+                <div th:replace="~{components/forms :: inputSenha(
+                    textoLabel='Confirmar nova senha',
+                    nomeAtributo='confirmacaoSenha',
+                    valorAtributo='',
+                    isValidado=false)}">
+                </div>
+
+                <p th:each="erro : ${#fields.errors('confirmacaoSenha')}"
+                   th:text="${erro}"
+                   class="text-sm text-red-600 mt-2">
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-4 mt-4">
+
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700
+                               text-white font-bold py-2 px-4 rounded">
+                    Alterar senha
+                </button>
+
+                <a th:href="@{/}"
+                   th:hx-get="@{/}"
+                   hx-target="#main"
+                   hx-swap="outerHTML"
+                   hx-push-url="true"
+                   class="bg-gray-600 hover:bg-gray-700
+                          text-white font-bold py-2 px-4 rounded">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

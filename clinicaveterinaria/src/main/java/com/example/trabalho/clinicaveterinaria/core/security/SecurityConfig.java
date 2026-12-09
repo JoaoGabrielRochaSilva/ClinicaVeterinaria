@@ -67,7 +67,13 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(a -> a
                 .requestMatchers(LOGIN, "/error", "/css/**", "/js/**", "/images/**", "/fonts/**").permitAll()
- 
+                
+                // Conta: todos os papéis podem alterar a própria senha
+                .requestMatchers(HttpMethod.GET, "/conta/senha").hasAnyRole("CLIENTE", "VETERINARIO", "ADM")
+                .requestMatchers(HttpMethod.PUT, "/conta/senha").hasAnyRole("CLIENTE", "VETERINARIO", "ADM")
+
+                .requestMatchers("/conta/**").denyAll()
+
                 // Usuários: o combobox é dos três papéis (o conteúdo é restrito no UsuarioService); o resto é só do ADM
                 .requestMatchers(HttpMethod.GET, "/usuarios/pesquisar").hasAnyRole("CLIENTE", "VETERINARIO", "ADM")
                 .requestMatchers("/usuarios", "/usuarios/**").hasRole("ADM")
