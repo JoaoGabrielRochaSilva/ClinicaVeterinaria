@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"
       xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.thymeleaf.org"
       layout:decorate="~{layout/layoutpadrao}">
 
@@ -53,7 +54,7 @@
                     <th:block th:replace="~{components/paginacao :: coluna(${pagina}, 'id', 'Código', '')}"></th:block>
                     <th>Animal</th>
                     <th>Código do animal</th>
-                    <th>Alterar</th>
+                    <th>Ação</th>
                 </tr>
             </thead>
 
@@ -69,7 +70,8 @@
                     <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                         <a th:hx-get="@{/prontuarios/{id}/editar(id=${prontuario.id})}"
                            class="cursor-pointer text-blue-600 hover:text-blue-500 decoration-2 hover:underline focus:outline-hidden focus:underline">
-                            Alterar
+                            <span sec:authorize="hasRole('VETERINARIO')">Alterar</span>
+                            <span sec:authorize="!hasRole('VETERINARIO')">Visualizar</span>
                         </a>
                     </td>
                 </tr>

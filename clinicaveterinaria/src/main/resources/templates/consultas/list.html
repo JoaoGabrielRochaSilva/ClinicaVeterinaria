@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"
       xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.thymeleaf.org"
       layout:decorate="~{layout/layoutpadrao}">
 
@@ -81,8 +82,9 @@
                     <th>Veterinário</th>
                     <th>Diagnóstico</th>
                     <th>Tratamento</th>
-                    <th>Alterar</th>
-                    <th>Remover</th>
+                    <!-- Só o veterinário tem ações, e apenas sobre as próprias consultas -->
+                    <th sec:authorize="hasRole('VETERINARIO')">Alterar</th>
+                    <th sec:authorize="hasRole('VETERINARIO')">Remover</th>
                 </tr>
             </thead>
 
@@ -100,15 +102,17 @@
                     <td th:text="${#strings.abbreviate(consulta.tratamento, 80)}"
                         th:title="${consulta.tratamento}"></td>
 
-                    <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
-                        <a th:hx-get="@{/consultas/{id}/editar(id=${consulta.id})}"
+                    <td sec:authorize="hasRole('VETERINARIO')" class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
+                        <a th:if="${#authentication.principal.id == consulta.idVeterinario}"
+                           th:hx-get="@{/consultas/{id}/editar(id=${consulta.id})}"
                            class="cursor-pointer text-blue-600 hover:text-blue-500 decoration-2 hover:underline focus:outline-hidden focus:underline">
                             Alterar
                         </a>
                     </td>
 
-                    <td>
-                        <button th:hx-confirm="${'Você vai excluir a consulta do animal ' + consulta.nomeAnimal + '!'}"
+                    <td sec:authorize="hasRole('VETERINARIO')">
+                        <button th:if="${#authentication.principal.id == consulta.idVeterinario}"
+                                th:hx-confirm="${'Você vai excluir a consulta do animal ' + consulta.nomeAnimal + '!'}"
                                 data-confirm-text="Excluir consulta"
                                 data-cancel-text="Voltar"
                                 type="button"
@@ -120,7 +124,7 @@
                 </tr>
 
                 <tr th:if="${pagina.vazia}">
-                    <td colspan="8" class="text-center p-4">
+                    <td th:colspan="${#authentication.principal.permissao.name() == 'VETERINARIO' ? 8 : 6}" class="text-center p-4">
                         Nenhuma consulta encontrada.
                     </td>
                 </tr>

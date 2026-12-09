@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"
       xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.thymeleaf.org"
       layout:decorate="~{layout/layoutpadrao}">
 
@@ -40,17 +41,20 @@
                 isValidado=false)}">
             </div>
 
-            <div th:replace="~{components/forms :: inputBuscavel(
-                textoLabel='Veterinário',
-                nomeAtributo='idVeterinario',
-                nomeAtributoTexto='nomeVeterinario',
-                nomeAtributoBusca='termoBusca',
-                placeholderBusca='Buscar veterinário pelo nome...',
-                urlBusca='/usuarios/pesquisar?permissao=VETERINARIO',
-                valorAtributo=*{idVeterinario},
-                valorAtributoTexto=*{nomeVeterinario},
-                isValidado=false)}">
-            </div>
+            <!-- O veterinário só enxerga a própria agenda: o filtro por veterinário é de cliente e ADM -->
+            <th:block sec:authorize="!hasRole('VETERINARIO')">
+                <div th:replace="~{components/forms :: inputBuscavel(
+                    textoLabel='Veterinário',
+                    nomeAtributo='idVeterinario',
+                    nomeAtributoTexto='nomeVeterinario',
+                    nomeAtributoBusca='termoBusca',
+                    placeholderBusca='Buscar veterinário pelo nome...',
+                    urlBusca='/usuarios/pesquisar?permissao=VETERINARIO',
+                    valorAtributo=*{idVeterinario},
+                    valorAtributoTexto=*{nomeVeterinario},
+                    isValidado=false)}">
+                </div>
+            </th:block>
 
             <div th:replace="~{components/forms :: selectNormal(
                 textoLabel='Situação',
@@ -89,8 +93,9 @@
                     <th>Veterinário</th>
                     <th>Motivo</th>
                     <th>Situação</th>
-                    <th>Remarcar</th>
-                    <th>Cancelar</th>
+                    <!-- Remarcar: só o cliente. Cancelar: cliente e veterinário. ADM só visualiza -->
+                    <th sec:authorize="hasRole('CLIENTE')">Remarcar</th>
+                    <th sec:authorize="hasAnyRole('CLIENTE', 'VETERINARIO')">Cancelar</th>
                 </tr>
             </thead>
 
@@ -106,7 +111,7 @@
                     <td th:text="${agendamento.motivo}"></td>
                     <td th:text="${agendamento.statusAgendamento}"></td>
 
-                    <td class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
+                    <td sec:authorize="hasRole('CLIENTE')" class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                         <a th:if="${agendamento.statusAgendamento.name() == 'PENDENTE'}"
                            th:hx-get="@{/agendamentos/{id}/remarcar(id=${agendamento.id})}"
                            class="cursor-pointer text-blue-600 hover:text-blue-500 decoration-2 hover:underline focus:outline-hidden focus:underline">
@@ -114,7 +119,7 @@
                         </a>
                     </td>
 
-                    <td>
+                    <td sec:authorize="hasAnyRole('CLIENTE', 'VETERINARIO')">
                         <button th:if="${agendamento.statusAgendamento.name() == 'PENDENTE'}"
                                 th:hx-confirm="${'Você vai cancelar o agendamento do animal ' + agendamento.nomeAnimal + '!'}"
                                 data-confirm-text="Cancelar agendamento"
@@ -128,7 +133,7 @@
                 </tr>
 
                 <tr th:if="${pagina.vazia}">
-                    <td colspan="8" class="text-center p-4">
+                    <td th:colspan="${#authentication.principal.permissao.name() == 'CLIENTE' ? 8 : (#authentication.principal.permissao.name() == 'VETERINARIO' ? 7 : 6)}" class="text-center p-4">
                         Nenhum agendamento encontrado.
                     </td>
                 </tr>

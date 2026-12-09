@@ -1,9 +1,9 @@
 package com.example.trabalho.clinicaveterinaria.usuario;
-
+ 
 import com.example.trabalho.clinicaveterinaria.core.web.error.ErrosValidacaoLog;
-
+ 
 import java.util.List;
-
+ 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
+ 
 import com.example.trabalho.clinicaveterinaria.common.enums.Permissao;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import com.example.trabalho.clinicaveterinaria.core.security.UsuarioAutenticado;
@@ -32,20 +32,20 @@ import com.example.trabalho.clinicaveterinaria.usuario.dto.UsuarioCreateRequest;
 import com.example.trabalho.clinicaveterinaria.usuario.dto.UsuarioResponse;
 import com.example.trabalho.clinicaveterinaria.usuario.dto.UsuarioSearchRequest;
 import com.example.trabalho.clinicaveterinaria.usuario.dto.UsuarioUpdateRequest;
-
+ 
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
+ 
 @Slf4j
 @Controller
 @AllArgsConstructor
 public class UsuarioController {
-
+ 
         private final UsuarioService usuarioService;
-
+ 
         @GetMapping("/usuarios")
         public String pesquisar(
                         UsuarioSearchRequest form,
@@ -53,90 +53,91 @@ public class UsuarioController {
                         @PageableDefault(size = 7) @SortDefault(sort = "id", direction = Sort.Direction.ASC) Pageable pageable,
                         HttpServletRequest request,
                         HtmxRequest htmxRequest) {
-
+ 
                 Pageable pageableSeguro = OrdenacaoUtil.restringir(pageable, Sort.by("id"), "id", "nome");
                 Page<UsuarioResponse> pagina = usuarioService.pesquisar(form, pageableSeguro);
-
+ 
                 log.info("Usuários encontrados: {}", pagina.getNumberOfElements());
-
+ 
                 PageWrapper<UsuarioResponse> paginaWrapper = new PageWrapper<>(pagina, request);
-
+ 
                 model.addAttribute("pagina", paginaWrapper);
-
+ 
                 return htmxRequest.isHtmxRequest()
                                 ? "usuarios/list :: conteudo"
                                 : "usuarios/list";
         }
-
+ 
         @GetMapping("/usuarios/nova")
         public String abrirFormulario(
                         UsuarioCreateRequest request,
                         Model model,
                         HtmxRequest htmxRequest) {
-
+ 
                 model.addAttribute("usuarioCreateRequest", request);
-
+ 
                 return htmxRequest.isHtmxRequest()
                                 ? "usuarios/create :: formulario"
                                 : "usuarios/create";
         }
-
+ 
         @GetMapping("/usuarios/pesquisar")
         public String pesquisarPorPermissao(
                         @RequestParam(defaultValue = "") String termoBusca,
                         @RequestParam Permissao permissao,
+                        @AuthenticationPrincipal UsuarioAutenticado ator,
                         Model model) {
-
+ 
                 log.debug("Busca de usuários ({})", permissao);
-
-                List<UsuarioResponse> usuarios = usuarioService.buscarPeloNome(termoBusca, permissao);
-
+ 
+                List<UsuarioResponse> usuarios = usuarioService.buscarPeloNome(termoBusca, permissao, ator);
+ 
                 log.debug("Quantidade de usuários encontrados: {}", usuarios.size());
-
+ 
                 model.addAttribute("usuarios", usuarios);
-
+ 
                 return "usuarios/fragments/list_li :: lista";
         }
-
+ 
         @PostMapping("/usuarios")
         public String cadastrar(
                         @Valid UsuarioCreateRequest request,
                         BindingResult resultado,
                         RedirectAttributes atributos,
                         HtmxRequest htmxRequest) {
-
+ 
                 if (resultado.hasErrors()) {
                         log.info("O usuário recebido para cadastrar não é válido. Erros: {}", ErrosValidacaoLog.resumir(resultado));
-
+ 
                         return htmxRequest.isHtmxRequest()
                                         ? "usuarios/create :: formulario"
                                         : "usuarios/create";
                 }
-
+ 
                 usuarioService.salvar(request);
-
+ 
                 notificarSucesso(atributos, "Usuário cadastrado com sucesso!");
-
+ 
                 return voltarParaLista(htmxRequest);
         }
-
+ 
         @GetMapping("/usuarios/{id}/editar")
         public String abrirFormularioEdicao(
                         @PathVariable Long id,
                         Model model,
                         HtmxRequest htmxRequest) {
-
+ 
                 UsuarioResponse usuario = usuarioService.buscarPorId(id);
-
+ 
                 model.addAttribute("usuario", usuario);
                 model.addAttribute("usuarioUpdateRequest",
                                 new UsuarioUpdateRequest(usuario.nome(), usuario.email()));
-
+ 
                 return htmxRequest.isHtmxRequest()
                                 ? "usuarios/edit :: formulario"
                                 : "usuarios/edit";
         }
-
+ 
         @PutMapping("/usuarios/{id}")
         public String atualizar(
                         @PathVariable Long id,
@@ -145,36 +146,36 @@ public class UsuarioController {
                         Model model,
                         RedirectAttributes atributos,
                         HtmxRequest htmxRequest) {
-
+ 
                 if (resultado.hasErrors()) {
                         log.info("O usuário recebido para atualização não é válido: {}", ErrosValidacaoLog.resumir(resultado));
                 } else {
                         try {
                                 usuarioService.atualizar(id, request);
-
+ 
                                 notificarSucesso(atributos, "Usuário atualizado com sucesso!");
-
+ 
                                 return voltarParaLista(htmxRequest);
                         } catch (RegraDeNegocioException e) {
                                 log.info("Regra de negócio violada ao atualizar usuário: {}", e.getMessage());
                                 resultado.rejectValue(e.getCampo(), "regraDeNegocio", e.getMessage());
                         }
                 }
-
+ 
                 model.addAttribute("usuario", usuarioService.buscarPorId(id));
-
+ 
                 return htmxRequest.isHtmxRequest()
                                 ? "usuarios/edit :: formulario"
                                 : "usuarios/edit";
         }
-
+ 
         @DeleteMapping("/usuarios/{id}")
         public String remover(
                         @PathVariable Long id,
                         @AuthenticationPrincipal UsuarioAutenticado usuarioLogado,
                         RedirectAttributes atributos,
                         HtmxRequest htmxRequest) {
-
+ 
                 try {
                         usuarioService.remover(id, usuarioLogado.getId());
                 } catch (RegraDeNegocioException e) {
@@ -187,12 +188,12 @@ public class UsuarioController {
                                                         4000));
                         return voltarParaLista(htmxRequest);
                 }
-
+ 
                 notificarSucesso(atributos, "Usuário removido com sucesso!");
-
+ 
                 return voltarParaLista(htmxRequest);
         }
-
+ 
         private void notificarSucesso(RedirectAttributes atributos, String mensagem) {
                 atributos.addFlashAttribute(
                                 "notificacaoSA2",
@@ -200,13 +201,14 @@ public class UsuarioController {
                                                 mensagem,
                                                 TipoNotificacaoSweetAlert2.SUCCESS,
                                                 4000));
-
+ 
                 atributos.addFlashAttribute("mensagem", mensagem);
         }
-
+ 
         private String voltarParaLista(HtmxRequest htmxRequest) {
                 return htmxRequest.isHtmxRequest()
                                 ? "redirect:htmx:location:/usuarios"
                                 : "redirect:/usuarios";
         }
 }
+ 

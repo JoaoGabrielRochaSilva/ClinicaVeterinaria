@@ -1,12 +1,13 @@
 package com.example.trabalho.clinicaveterinaria.animal.dto;
-
+ 
 import java.time.LocalDate;
-
+ 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
-
+ 
+// O dono não vem do formulário: é o cliente autenticado
 public record AnimalCreateRequest(
     @NotBlank (message = "Nome é obrigatório")
     String nome,
@@ -20,11 +21,9 @@ public record AnimalCreateRequest(
     @NotNull (message = "Peso do animal é obrigatório")
     @Positive (message = "Informe um peso válido")
     Double peso,
-    @NotNull (message = "Dono é obrigatório")
-    Long idDono,
-    String nomeDono,
     String alergias,
     String doencasPreExistentes,
     String observacoes
 ) {
 }
+ 
