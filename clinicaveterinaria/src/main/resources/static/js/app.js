@@ -1,4 +1,4 @@
-class AppVacinacao {
+class AppClinicaVeterinaria {
 
     static CONFIG = {
         seletores: {
@@ -518,11 +518,11 @@ class AppVacinacao {
     static _dispararSweetAlert(e) {
         e.preventDefault();
         const origem = e.currentTarget;
-        const textoConfirmar = origem?.dataset.confirmText ?? AppVacinacao.CONFIG.texto.remover;
-        const textoCancelar = origem?.dataset.cancelText ?? AppVacinacao.CONFIG.texto.cancelar;
+        const textoConfirmar = origem?.dataset.confirmText ?? AppClinicaVeterinaria.CONFIG.texto.remover;
+        const textoCancelar = origem?.dataset.cancelText ?? AppClinicaVeterinaria.CONFIG.texto.cancelar;
         const pergunta = e.detail.ctx?.confirm ?? e.detail.question;
         Swal.fire({
-            title: AppVacinacao.CONFIG.texto.tituloConfirm,
+            title: AppClinicaVeterinaria.CONFIG.texto.tituloConfirm,
             text: pergunta,
             icon: "warning",
             showCancelButton: true,
@@ -651,7 +651,7 @@ class AppVacinacao {
                         if (dropdown) dropdown.classList.add("hidden");
                         const trigger = container.querySelector(".custom-select-trigger");
                         if (trigger) {
-                            AppVacinacao._removeFocus(trigger);
+                            AppClinicaVeterinaria._removeFocus(trigger);
                         }
                     }
                 });
@@ -680,4 +680,4 @@ function gerarRelatorioCliente(botao) {
 }
 
 // Inicialização automática
-document.addEventListener("DOMContentLoaded", () => AppVacinacao.init());
+document.addEventListener("DOMContentLoaded", () => AppClinicaVeterinaria.init());
