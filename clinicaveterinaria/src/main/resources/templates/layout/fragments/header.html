@@ -63,13 +63,13 @@
 
   <!-- Mobile Menu -->
   <div id="menu-mobile"
-    class="absolute bottom-0 left-0 top-0 hidden min-h-screen w-full flex-col space-y-3 self-end bg-gray-800 py-1 pl-12 pt-40 text-lg text-gray-400">
+    class="absolute z-30 bottom-0 left-0 top-0 hidden min-h-screen w-full flex-col space-y-3 self-end bg-gray-800 py-1 pl-12 pt-40 text-lg text-gray-400">
     <th:block th:replace="~{layout/fragments/menu :: menu}"></th:block>
   </div>
 
   <!-- Mobile Menu Usuario -->
   <div id="menu-usuario"
-    class="absolute bottom-0 left-0 top-0 hidden min-h-screen w-full flex-col items-end space-y-3 self-end bg-gray-800 py-1 pr-12 pt-20 text-lg text-gray-400">
+    class="absolute z-30 bottom-0 left-0 top-0 hidden min-h-screen w-full flex-col items-end space-y-3 self-end bg-gray-800 py-1 pr-12 pt-20 text-lg text-gray-400">
     <div sec:authorize="isAuthenticated()" class="text-gray-300"><span sec:authentication="principal.nome"></span></div>
     <a sec:authorize="!isAuthenticated()" th:hx-get="@{/login}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
       class="ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">
