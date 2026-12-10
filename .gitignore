@@ -1,1 +1,9 @@
 .vscode
+# Variaveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Certificados e keystores
+*.p12
+*.jks
