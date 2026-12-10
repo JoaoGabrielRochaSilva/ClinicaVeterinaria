@@ -660,5 +660,24 @@ class AppVacinacao {
     }
 }
 
+function gerarRelatorioCliente(botao) {
+
+    const formulario = botao.closest("form");
+
+    const idCliente = new FormData(formulario)
+        .get("idDono");
+
+    if (!idCliente || !/^[1-9]\d*$/.test(idCliente)) {
+
+        alert("Selecione um cliente para gerar o relatório.");
+
+        return;
+    }
+
+    const url = botao.dataset.url + "/" + idCliente;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
 // Inicialização automática
 document.addEventListener("DOMContentLoaded", () => AppVacinacao.init());

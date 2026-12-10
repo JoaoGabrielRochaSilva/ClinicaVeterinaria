@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jasperReport name="animais_cliente" language="java" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40" whenNoDataType="NoDataSection" uuid="6dfc82f2-301f-4729-82f7-f196f6fc853e">
+  <parameter name="SUBRELATORIO_CONSULTAS" class="net.sf.jasperreports.engine.JasperReport"/>
+  <parameter name="NOME_CLIENTE" class="java.lang.String"/>
+  <field name="id" class="java.lang.String"/>
+  <field name="nome" class="java.lang.String"/>
+  <field name="especie" class="java.lang.String"/>
+  <field name="sexo" class="java.lang.String"/>
+  <field name="peso" class="java.lang.String"/>
+  <field name="dataNascimento" class="java.lang.String"/>
+  <field name="consultas" class="java.util.Collection"/>
+  <title height="80">
+    <element kind="staticText" uuid="272fd863-1e59-4aa7-9275-1ff22d8d4059" x="0" y="0" width="515" height="25" bold="true" fontSize="13.0" forecolor="#244B50">
+      <text><![CDATA[CLÍNICA VETERINÁRIA]]></text>
+    </element>
+    <element kind="staticText" uuid="8334d6db-7aaa-429b-bbb0-fff852a909f9" x="0" y="28" width="515" height="22" fontSize="12.0">
+      <text><![CDATA[Animais e consultas por cliente]]></text>
+    </element>
+    <element kind="textField" uuid="a9ca25e3-3815-49e8-8dbe-ff3a31ea7aab" x="0" y="53" width="515" height="22" blankWhenNull="true" bold="true" fontSize="11.0" textAdjust="StretchHeight">
+      <expression><![CDATA["Responsável: " + $P{NOME_CLIENTE}]]></expression>
+    </element>
+  </title>
+  <detail>
+    <band height="115" splitType="Stretch">
+      <element kind="textField" uuid="2750fd75-e615-4257-b277-e28f1a9b4f24" x="0" y="0" width="515" height="25" blankWhenNull="true" bold="true" fontSize="13.0" forecolor="#244B50" textAdjust="StretchHeight">
+        <expression><![CDATA["Animal: " + $F{nome} + "  |  Código: " + $F{id}]]></expression>
+      </element>
+      <element kind="textField" uuid="c8455000-87ee-4c06-ab25-999763009456" x="0" y="30" width="515" height="22" blankWhenNull="true" textAdjust="StretchHeight" positionType="Float" fontSize="10.0">
+        <expression><![CDATA["Espécie: " + $F{especie} + "  |  Sexo: " + $F{sexo}]]></expression>
+      </element>
+      <element kind="textField" uuid="a7a5ce88-084a-423f-b34e-82e2afd49595" x="0" y="55" width="515" height="22" blankWhenNull="true" textAdjust="StretchHeight" positionType="Float" fontSize="10.0">
+        <expression><![CDATA["Peso: " + $F{peso} + "  |  Nascimento: " + $F{dataNascimento}]]></expression>
+      </element>
+      <element kind="subreport" uuid="6ff717ac-f468-4455-8202-a90600895b5c" x="0" y="85" width="515" height="20" positionType="Float">
+        <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($F{consultas})]]></dataSourceExpression>
+        <expression><![CDATA[$P{SUBRELATORIO_CONSULTAS}]]></expression>
+      </element>
+      <element kind="line" uuid="7bb201dc-87ad-4968-a841-a7c0bb74988a" x="0" y="108" width="515" height="1" positionType="Float" forecolor="#B6C6C6"/>
+    </band>
+  </detail>
+  <pageFooter height="20">
+    <element kind="textField" uuid="5f2ba9c7-a3db-44ae-b6fe-66a1cdcff42b" x="0" y="0" width="515" height="18" blankWhenNull="true" hTextAlign="Right" fontSize="9.0">
+      <expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+    </element>
+  </pageFooter>
+  <noData height="35">
+    <element kind="staticText" uuid="ce5c0c58-a7ef-441a-9c6b-cede7f8a8731" x="0" y="0" width="515" height="30" italic="true" fontSize="10.0">
+      <text><![CDATA[Nenhum animal encontrado para este relatório.]]></text>
+    </element>
+  </noData>
+</jasperReport>

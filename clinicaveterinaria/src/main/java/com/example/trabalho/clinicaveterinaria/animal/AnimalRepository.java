@@ -21,6 +21,8 @@ public interface AnimalRepository
  
         // Combobox do cliente: só os animais dele
         List<Animal> findTop10ByNomeContainingIgnoreCaseAndStatusAndDonoIdOrderByNomeAsc(String nome, Status status, Long idDono);
+
+        List<Animal> findByDonoIdAndStatusOrderByNomeAsc(Long idDono, Status status);
  
         @Modifying
         @Query("""

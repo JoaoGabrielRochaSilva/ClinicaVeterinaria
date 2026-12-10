@@ -94,6 +94,17 @@ public class SecurityConfig {
                 // Consultas: qualquer papel consulta; atender, editar e excluir só o VETERINARIO
                 .requestMatchers(HttpMethod.GET, "/consultas").authenticated()
                 .requestMatchers("/consultas", "/consultas/**").hasRole("VETERINARIO")
+
+                // Relatórios individuais
+                .requestMatchers(HttpMethod.GET, "/relatorios/animais/*").hasAnyRole("CLIENTE", "VETERINARIO", "ADM")
+
+                // Relatório de um cliente selecionado
+                .requestMatchers(HttpMethod.GET, "/relatorios/clientes/*").hasAnyRole("VETERINARIO", "ADM")
+
+                // Relatório dos próprios animais
+                .requestMatchers(HttpMethod.GET, "/relatorios/meus-animais").hasRole("CLIENTE")
+
+                .requestMatchers("/relatorios/**").denyAll()
  
                 .anyRequest().authenticated())
             .formLogin(f -> f

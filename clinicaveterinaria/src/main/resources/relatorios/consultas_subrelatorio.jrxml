@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jasperReport name="consultas_subrelatorio" language="java" pageWidth="515" pageHeight="842" columnWidth="515" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenNoDataType="NoDataSection" uuid="7e0904e2-8d38-4917-a118-d14f20420aa0">
+  <field name="dataHora" class="java.lang.String"/>
+  <field name="nomeVeterinario" class="java.lang.String"/>
+  <field name="diagnostico" class="java.lang.String"/>
+  <field name="tratamento" class="java.lang.String"/>
+  <title height="30">
+    <element kind="staticText" uuid="66bd6c1b-cf0c-4518-ae13-f28b56ad4512" x="0" y="0" width="515" height="25" bold="true" fontSize="13.0" forecolor="#244B50">
+      <text><![CDATA[HISTÓRICO DE CONSULTAS]]></text>
+    </element>
+  </title>
+  <detail>
+    <band height="145" splitType="Stretch">
+      <element kind="staticText" uuid="0d0f1caf-e92d-4ddb-ba82-62568506f5df" x="0" y="0" width="515" height="15" bold="true" fontSize="10.0" positionType="Float" forecolor="#244B50">
+        <text><![CDATA[Data e horário / Veterinário]]></text>
+      </element>
+      <element kind="textField" uuid="14335083-7d3b-4673-ae47-9d9e7f5a00e5" x="0" y="15" width="515" height="22" blankWhenNull="true" textAdjust="StretchHeight" positionType="Float" fontSize="10.0">
+        <expression><![CDATA[$F{dataHora} + "  |  " + $F{nomeVeterinario}]]></expression>
+      </element>
+      <element kind="staticText" uuid="28b13b80-3092-4511-8d2f-27403fb42057" x="0" y="42" width="515" height="15" bold="true" fontSize="10.0" positionType="Float" forecolor="#244B50">
+        <text><![CDATA[Diagnóstico]]></text>
+      </element>
+      <element kind="textField" uuid="eb93f763-6ae8-4dbd-9a6e-aca69e6cedd2" x="0" y="57" width="515" height="22" blankWhenNull="true" textAdjust="StretchHeight" positionType="Float" fontSize="10.0">
+        <expression><![CDATA[$F{diagnostico}]]></expression>
+      </element>
+      <element kind="staticText" uuid="7e059b45-e73b-4508-bae7-f09ceab4457d" x="0" y="84" width="515" height="15" bold="true" fontSize="10.0" positionType="Float" forecolor="#244B50">
+        <text><![CDATA[Tratamento]]></text>
+      </element>
+      <element kind="textField" uuid="0ecee62a-a075-49ff-9905-22591f77a0c7" x="0" y="99" width="515" height="22" blankWhenNull="true" textAdjust="StretchHeight" positionType="Float" fontSize="10.0">
+        <expression><![CDATA[$F{tratamento}]]></expression>
+      </element>
+      <element kind="line" uuid="27bd9ef7-50dd-462e-a73b-778b6161b10e" x="0" y="130" width="515" height="1" positionType="Float" forecolor="#B6C6C6"/>
+    </band>
+  </detail>
+  <noData height="35">
+    <element kind="staticText" uuid="2ed4f3a2-542c-4cb9-b5a3-37c0d8eb453d" x="0" y="0" width="515" height="30" italic="true" fontSize="10.0">
+      <text><![CDATA[Nenhuma consulta registrada para este animal.]]></text>
+    </element>
+  </noData>
+</jasperReport>

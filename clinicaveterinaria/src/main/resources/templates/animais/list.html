@@ -18,6 +18,18 @@
           class="flex flex-col align-middle justify-center w-full m-10">
  
         <h3 class="text-xl font-bold mb-4">Animais Cadastrados</h3>
+
+        <div sec:authorize="hasRole('CLIENTE')" class="mb-4">
+            <a th:href="@{/relatorios/meus-animais}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block bg-blue-600 hover:bg-blue-700
+                    text-white font-bold py-2 px-4 rounded">
+
+                Relatório dos meus animais
+
+            </a>
+        </div>
  
         <h3 th:if="${not #strings.isEmpty(mensagem)}"
             th:text="${mensagem}"
@@ -96,10 +108,24 @@
                 </div>
             </th:block>
  
-            <button type="submit"
-                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                Pesquisar
-            </button>
+            <div class="flex gap-2 mt-4">
+
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    Pesquisar
+                </button>
+
+                <button sec:authorize="hasAnyRole('VETERINARIO', 'ADM')"
+                        type="button"
+                        th:data-url="@{/relatorios/clientes}"
+                        onclick="gerarRelatorioCliente(this)"
+                        class="bg-blue-600 hover:bg-blue-700
+                            text-white font-bold py-2 px-4 rounded">
+
+                    Relatório do cliente
+                </button>
+
+            </div>
         </form>
  
         <table class="table-auto border-collapse border border-gray-400 w-full mt-4">
@@ -113,6 +139,7 @@
                     <th>Peso (kg)</th>
                     <th>Dono</th>
                     <th>Prontuário</th>
+                    <th>Relatório</th>
                     <!-- Só o cliente (dono) altera e remove animais -->
                     <th sec:authorize="hasRole('CLIENTE')">Alterar</th>
                     <th sec:authorize="hasRole('CLIENTE')">Remover</th>
@@ -138,6 +165,18 @@
                             Prontuário
                         </a>
                     </td>
+
+                    <td>
+                        <a th:href="@{/relatorios/animais/{id}(id=${animal.id})}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cursor-pointer text-blue-600 hover:text-blue-500
+                                decoration-2 hover:underline focus:outline-hidden
+                                focus:underline">
+
+                            PDF
+                        </a>
+                    </td>
  
                     <td sec:authorize="hasRole('CLIENTE')" class="px-6 py-4 whitespace-nowrap text-end text-sm font-medium">
                         <a th:hx-get="@{/animais/{id}/editar(id=${animal.id})}"
@@ -157,7 +196,7 @@
                 </tr>
  
                 <tr th:if="${pagina.vazia}">
-                    <td th:colspan="${#authentication.principal.permissao.name() == 'CLIENTE' ? 10 : 8}" class="text-center p-4">
+                    <td th:colspan="${#authentication.principal.permissao.name() == 'CLIENTE' ? 11 : 9}" class="text-center p-4">
                         Nenhum animal encontrado.
                     </td>
                 </tr>
