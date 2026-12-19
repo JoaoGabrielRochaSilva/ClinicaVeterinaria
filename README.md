@@ -14,6 +14,30 @@ Projeto acadêmico desenvolvido em dupla na disciplina de **Desenvolvimento de A
 ![JasperReports](https://img.shields.io/badge/JasperReports-7.0.6-CE1126)
 ![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen)
 
+[Telas da aplicação](#telas-da-aplicação) · [Funcionalidades](#-funcionalidades) · [Como executar](#-como-executar)
+
+## Telas da aplicação
+
+As capturas mostram a interface de um tutor com dados fictícios.
+
+### Página inicial
+
+Menu de navegação do tutor com acesso a animais, prontuários, agendamentos e consultas.
+
+![Página inicial da Clínica Veterinária com os atalhos de atendimento](docs/imagens/inicio.png)
+
+### Animais cadastrados
+
+Cadastro dos animais do tutor com acesso a prontuários e ações por registro.
+
+![Listagem dos animais do tutor com opções de pesquisa e ações por registro](docs/imagens/animais.png)
+
+### Agendamentos
+
+Lista de horários, motivos e situações dos agendamentos, com opções para remarcar ou cancelar os pendentes.
+
+![Lista de agendamentos com animal, veterinário, data e situação](docs/imagens/agendamentos.png)
+
 ## 🎯 Objetivo
 
 Organizar o fluxo de atendimento veterinário, desde o cadastro do animal até o registro da consulta, garantindo que cada usuário tenha acesso somente às operações e aos dados permitidos pelo seu perfil.
@@ -180,10 +204,9 @@ O Flyway gerencia a criação e a evolução do esquema do banco de dados. Um ag
 
 - JDK 26 e Git.
 - PostgreSQL em execução.
-- IDE com suporte a Java e Maven (como Visual Studio Code, IntelliJ IDEA ou Eclipse).
 - Conexão com a internet para baixar as dependências na primeira execução.
 
-O Maven Wrapper acompanha o projeto, portanto não é obrigatório instalar o Maven separadamente.
+O projeto inclui o Maven Wrapper. Uma IDE com suporte a Java, como VS Code, IntelliJ IDEA ou Eclipse, é opcional.
 
 ### 1. Clonar o repositório
 
@@ -227,14 +250,16 @@ Defina a variável `SSL_KEY_STORE_PASSWORD` com a mesma senha informada ao criar
 
 ### 4. Iniciar a aplicação
 
-Linux/macOS:
+Com as variáveis de ambiente definidas, execute um dos comandos abaixo.
+
+**Linux e macOS**
 
 ```bash
 chmod +x mvnw
 ./mvnw spring-boot:run
 ```
 
-Windows (PowerShell):
+**Windows (PowerShell)**
 
 ```powershell
 .\mvnw.cmd spring-boot:run
